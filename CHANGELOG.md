@@ -6,6 +6,10 @@
 
 - Added support for displaying durability as a raw value.
 
+### Fixed
+
+- Fixed a typo in a localization key.
+
 ## [1.1.0] - 2026-11-17
 
 ### Added
