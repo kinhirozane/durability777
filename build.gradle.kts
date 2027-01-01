@@ -20,7 +20,7 @@ val minecraftVersion = providers.gradleProperty("minecraft.version").get()
 val javaVersion = providers.gradleProperty("java.version").get()
 
 group = modGroup
-version = "$modVersion+$minecraftVersion"
+version = "$modVersion+$minecraftVersion-hotfix"
 description = modDescription
 
 base.archivesName = modNamespace
