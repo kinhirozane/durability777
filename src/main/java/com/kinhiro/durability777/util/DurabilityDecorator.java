@@ -41,14 +41,14 @@ public final class DurabilityDecorator implements IItemDecorator {
     private static @Nullable UnitDurabilityFormatter FORMATTER;
 
     @Override
-    public boolean render(
+    public void extractMainDecorations(
         final GuiGraphicsExtractor graphics,
         final Font font,
         final ItemStack stack,
-        final int xOffset,
-        final int yOffset
+        final int x,
+        final int y
     ) {
-        if (!stack.isDamageableItem()) return false;
+        if (!stack.isDamageableItem()) return;
         if (!stack.isEmpty() && stack.isDamaged()) {
             final var level = Minecraft.getInstance().level;
             var unbreaking = 0;
@@ -71,8 +71,8 @@ public final class DurabilityDecorator implements IItemDecorator {
             if (FORMATTER == null) FORMATTER = new UnitDurabilityFormatter(Durability777.CONFIG.format());
             final var text = FORMATTER.format(damaged, unitSystem);
             final var width = font.width(text);
-            final var x = (xOffset + 8) * 2 + 1 + width / 2 - width;
-            final var y = (yOffset * 2) + 18;
+            final var px = (x + 8) * 2 + 1 + width / 2 - width;
+            final var py = (y * 2) + 18;
             var color = stack.getBarColor() | 0xFF000000;
             if (Durability777.CONFIG.enabled.getAsBoolean()) {
                 final var colour = Durability777.CONFIG.color();
@@ -85,10 +85,8 @@ public final class DurabilityDecorator implements IItemDecorator {
 
             graphics.pose().pushMatrix();
             graphics.pose().scale(0.5f, 0.5f);
-            graphics.text(font, text, x, y, color, true);
+            graphics.text(font, text, px, py, color, true);
             graphics.pose().popMatrix();
         }
-
-        return true;
     }
 }
