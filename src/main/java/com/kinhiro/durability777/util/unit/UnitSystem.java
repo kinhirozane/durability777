@@ -31,6 +31,7 @@ import java.util.function.Supplier;
 
 @NamedEnum
 public enum UnitSystem implements IExtensibleEnum {
+    NONE("none", NumericalUnit.None::new),
     CHINESE_MYRIAD("chinese_myriad", ChineseMyriad::new),
     METRIC_PREFIX("metric_prefix", MetricPrefix::new),
     PERCENTAGE("percentage", Percentage::new),

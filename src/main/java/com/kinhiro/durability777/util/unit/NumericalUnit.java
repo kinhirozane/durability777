@@ -48,4 +48,18 @@ public interface NumericalUnit {
     default DecimalUnit fallback() {
         return DEFUALT;
     }
+
+    final class None implements NumericalUnit {
+        private static final DecimalUnit[] EMPTY = new DecimalUnit[0];
+
+        @Override
+        public DecimalUnit[] units() {
+            return EMPTY;
+        }
+
+        @Override
+        public DecimalUnit smallest() {
+            return NumericalUnit.DEFUALT;
+        }
+    }
 }
